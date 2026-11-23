@@ -297,7 +297,12 @@ function apply() {
     if (d.startsWith("work-")) fs.rmSync(path.join(here, d), { recursive: true, force: true });
   }
   const tmp = fs.mkdtempSync(path.join(here, "work-"));
-  extractAll(asarPath, tmp);
+  try {
+    extractAll(asarPath, tmp);
+  } catch (e) {
+    fs.rmSync(tmp, { recursive: true, force: true });
+    die(`解包失败（可能更新器正在分步写包）：${(e && e.message || e).slice(0, 120)}`);
+  }
   // 完整性校验：更新器换包瞬间可能读到不完整的 asar，按 header 文件数核对解包结果
   const diskFiles = (function countFiles(dir) {
     let n = 0;

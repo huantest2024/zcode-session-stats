@@ -23,8 +23,18 @@ ZCode 会话统计插件。当前版本：[v0.2.7](https://github.com/huantest20
 插件本体：ZCode Desktop → **Plugin Marketplace → Add** → 粘贴本仓库地址
 （或从 [Releases](https://github.com/huantest2024/zcode-session-stats/releases) 下载最新版 Source code (zip)，解压后粘贴解压目录）→ **Install session-stats** → 重启 → `/stats`。
 
-输入框统计条（可选）：额外需要 Node.js。完全退出 ZCode → 双击
-`patches\apply-patch.cmd` → 重启。ZCode 自动更新后重跑一次；`restore-patch.cmd` 一键还原。
+输入框统计条（v0.4.0 起随插件自动安装）：安装插件并重启后，插件会在后台自动完成
+（给桌面/开始菜单的 ZCode 快捷方式加 `--remote-debugging-port=9223` 启动参数、注册每分钟
+计划任务、拉起常驻注入器）。**再从桌面/开始菜单快捷方式重启一次 ZCode**，统计条即常驻，
+后续启动约 2 秒内出现，ZCode 更新与否无关。已知边界：
+
+- ZCode 自动更新后，更新器自动拉起的那一次没有统计条，从快捷方式重启一次即恢复；
+- 需要 Python（插件本体就依赖）与 Python 所在目录可写；不需要 Node.js；
+- 本机将常开一个仅绑定 127.0.0.1:9223 的调试端口；
+- 公共开始菜单（ProgramData）的快捷方式需要管理员权限，无法自动修改——从那里启动无统计条。
+
+可选增强：`patches\apply-patch.cmd`（需要 Node.js，完全退出 ZCode 后运行）直接给 ZCode 本体
+打补丁，任何入口启动都有统计条，且更新后由守望自动重打；`restore-patch.cmd` 一键还原。
 
 ## 指标口径
 
